@@ -1,5 +1,8 @@
 # Rede & Cia — Legado
 
+[![PHP - sintaxe](https://github.com/domgaga79/redeecia-legado/actions/workflows/php-lint.yml/badge.svg)](https://github.com/domgaga79/redeecia-legado/actions/workflows/php-lint.yml)
+
+
 Versão histórica do sistema de gestão de redes de proteção desenvolvido pela Bacuri Digital, antecessor do Rede Express.
 
 ## Tecnologias
@@ -27,3 +30,7 @@ Importação histórica parcial, sem configurações de produção, credenciais,
 ## Portfólio
 
 [Catálogo Bacuri Digital](https://github.com/domgaga79/bacuri-sistemas) · [Perfil do desenvolvedor](https://github.com/domgaga79)
+
+## Validação automatizada
+
+O [workflow PHP lint](.github/workflows/php-lint.yml) verifica apenas a sintaxe PHP dos arquivos versionados com PHP 8.4. Não executa a aplicação, não acessa banco e não realiza deploy. Não comprova compatibilidade de runtime, instalação completa ou funcionamento das integrações.
