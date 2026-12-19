@@ -1,25 +1,29 @@
 # Rede & Cia — Legado
 
-Versao historica do sistema de gestao de redes de protecao desenvolvido pela Bacuri Digital.
+Versão histórica do sistema de gestão de redes de proteção desenvolvido pela Bacuri Digital, antecessor do Rede Express.
 
 ## Tecnologias
 
-- PHP
-- MySQL
-- JavaScript
-- HTML e CSS
-- Bootstrap
+PHP, MySQL, JavaScript, HTML, CSS e Bootstrap.
 
-## Evolucao
+## Componentes selecionados
 
-Este projeto antecede o Rede Express, desenvolvido posteriormente com arquitetura SaaS.
+- Cadastro e edição de redes e imóveis.
+- Orçamentos e geração de propostas em PDF.
+- Páginas de autenticação e administração.
+- Recursos de interface em `css/`, `js/` e `inc/`.
+- Versões anteriores de arquivos, preservadas como referência histórica.
 
-- Sistema legado: https://redeecia.bacuridigital.com
-- Sistema atual: https://rede.bacuridigital.com
-- Repositorio moderno: https://github.com/domgaga79/rede-express
+## Evolução
+
+- [Sistema legado](https://redeecia.bacuridigital.com)
+- [Rede Express — sistema atual](https://rede.bacuridigital.com)
+- [Repositório Rede Express](https://github.com/domgaga79/rede-express)
 
 ## Escopo
 
-Importacao historica parcial. Configuracoes de producao, credenciais, bancos de dados, rotinas sensiveis e dependencias adicionais nao acompanham este repositorio.
+Importação histórica parcial, sem configurações de produção, credenciais, banco de dados, rotinas em revisão de segurança ou dependências adicionais. A execução completa não foi validada. Antes de qualquer implantação, revise a segurança, as bibliotecas e a compatibilidade com as versões atuais do PHP. Para conhecer a arquitetura mais recente, consulte o Rede Express.
 
-Os componentes selecionados ainda requerem revisao tecnica e de seguranca antes de qualquer nova implantacao.
+## Portfólio
+
+[Catálogo Bacuri Digital](https://github.com/domgaga79/bacuri-sistemas) · [Perfil do desenvolvedor](https://github.com/domgaga79)
