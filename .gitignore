@@ -1,0 +1,15 @@
+.env
+.env.*
+*.log
+error_log
+*.sql
+*.zip
+*.csv
+uploads/
+storage/
+backups/
+vendor/
+node_modules/
+/save5.php
+/save_original_legacy.php
+/save_old.php

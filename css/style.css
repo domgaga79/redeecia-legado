@@ -1,0 +1,733 @@
+/* ========================================================================== 
+   1. IMPORTAÇÕES E FONTES
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+@font-face {
+  font-family: 'Arial Narrow';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://fonts.gstatic.com/l/font?kit=XRXT3ISEjEpJMsiWU7T2CbzddhoC&skey=4c60fa556950fb05&v=v18) format('woff2');
+}
+
+/* ========================================================================== 
+   2. VARIÁVEIS E RESET
+   ========================================================================== */
+:root{
+  --bs-body-font-family: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --bs-body-font-size: 0.8125rem; /* 13px */
+  --bs-body-font-weight: 500;
+  --primary-blue: MidnightBlue;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  background: linear-gradient(to bottom, #ffffff, #b9b9b9);
+  font-family: var(--bs-body-font-family);
+  font-size: var(--bs-body-font-size);
+  font-weight: var(--bs-body-font-weight);
+  min-height: 100vh;
+}
+
+a{ text-decoration: none; }
+
+p{
+  margin-bottom: 1em;
+  margin-right: 7px;
+}
+
+h3, h4{
+  color: #000;
+  font-weight: 600;
+  text-align: center;
+  margin: 25px 0 15px 0;
+  font-size: 18px;
+}
+
+/* ========================================================================== 
+   3. FORMULÁRIOS (INPUTS, SELECTS, TEXTAREA)
+   ========================================================================== */
+
+/* Padronização de inputs e selects (inclui Bootstrap .form-control/.form-select) */
+.input_predio, .input_cliente, .input_endereco,
+.select_malha, .select_cor, .select_gancho,
+input[type="text"].form-control,
+select.form-select,
+input[type="text"] {
+  height: 35px;
+  border-radius: 7px;
+  border: 1px solid #ced4da;
+  font-family: 'Archivo Narrow', sans-serif;
+  font-size: 14px;
+  outline: none;
+  box-shadow: none;
+}
+
+/* span “estilizado” não deve ter borda do bootstrap por padrão */
+span{
+  border: none;
+}
+
+/* Remove spinners */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button{
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number]{
+  -moz-appearance: textfield; /* firefox */
+}
+
+input{
+  min-width: 40px;
+  min-height: 32px;
+  max-height: 35px;
+}
+
+input[type=submit]{
+  width: 200px;
+  display: flex;
+  justify-content: center;
+  margin: 15px auto;
+}
+
+input[type=checkbox]{
+  width: 100%;
+  height: 22px;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+/* selects específicos de pagamento */
+.select_pagto_desc,
+.select_pagto_cartao{
+  height: 35px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+/* textarea */
+textarea{
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+textarea#obs{
+  font-size: small;
+  padding: 8px;
+}
+
+textarea#obs,
+select#select_pagto_desc,
+select#select_pagto_cartao{
+  font-size: small;
+  padding: 5px;
+}
+
+/* foco */
+input:focus, select:focus, textarea:focus{
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.25rem rgba(13,110,253,.25);
+}
+
+/* ajustes gerais de select */
+select{
+  min-height: 30px;
+  min-width: 40px;
+}
+.form-select{
+  margin-top: 10px;
+  display: block;
+  width: 100%;
+}
+
+
+/* ========================================================================== 
+   3.1. INPUTS COLORIDOS / TABELA
+   ========================================================================== */
+.local{ width: 100%; }
+.m2{ width: 45px; font-size: 13px; }
+
+.dados{ width: 33px; }
+.dados_multi{ width: 40px; padding: 0; }
+
+/* Inputs numéricos dentro da tabela (melhor manter max-width) */
+.dados, .dados_multi{
+  text-align: right;
+  max-width: 70px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.input{ width: 45px; }
+
+.input_area_parc{
+  background-color: silver;
+  text-align: right;
+  width: 48px;
+}
+
+.input_area_parc_valor{
+  background-color: lightgreen;
+  text-align: right;
+  width: 60px;
+}
+
+.input_area_total{
+  background-color: lightyellow;
+  margin-top: 5px;
+  width: 52px;
+  text-align: right;
+  margin-left: 2px;
+}
+
+.input_area_total_edit{
+  background-color: lightyellow;
+  margin-top: 5px;
+  width: 52px;
+  text-align: right;
+  margin-left: 15px;
+}
+
+.input_valor_total{
+  background-color: lightgreen;
+  margin-top: 5px;
+  text-align: right;
+  width: 60px;
+}
+
+/* Compatibilidade legado */
+.text-orange{ color: orange !important; }
+.bg-silver{ background-color: silver !important; }
+.bg-yellow{ background-color: lightyellow !important; }
+.bg-lightgreen{ background-color: lightgreen !important; }
+
+/* ========================================================================== 
+   4. IMAGENS E EFEITOS
+   ========================================================================== */
+img{
+  cursor: pointer;
+  transition-duration: .4s;
+}
+img:hover{ transform: scale(1.1); }
+img:active{ transform: scale(1); }
+
+.logo{
+  border-radius: 10px;
+  height: 120px;
+}
+
+/* ========================================================================== 
+   5. LAYOUT E CONTAINERS
+   ========================================================================== */
+.header{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 1em auto;
+}
+
+.page-narrow{
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.app-container{
+  width: 350px;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* alinhamentos */
+.left{ text-align: left; }
+.center{ text-align: center; }
+.right{ text-align: right; }
+.bottom{ margin-left: 2px; text-align: center; }
+
+/* helpers */
+.orange{ color: orange; }
+.small{ font-size: 12px; }
+
+.transparente{
+  background-color: transparent;
+  border-color: transparent;
+  border: none !important;
+}
+
+.inox{ padding-left: 5px; }
+
+.multi{
+  /* controlado por media queries */
+}
+
+.card{
+  width: 350px;
+  margin-left: auto;
+  margin-right: auto;
+  --bs-card-bg: rgba(255, 255, 255, 0.7);
+  --bs-card-border-color: transparent;
+  border: none;
+  border-radius: 12px;
+}
+
+.card_dados, .card_imoveis{
+  width: 99.5%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.div-flex{
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0px 0px 30px #000);
+}
+
+.obs{
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: 7px;
+}
+
+.obs_label{ color: silver; }
+.div_obs{ margin-top: 5px; margin-bottom: 10px; width: 100%; }
+.div_obs_multi{ margin-top: 5px; margin-bottom: 10px; }
+.hidden{ display: none !important; }
+.alert{ width: 100%; display: none; text-align: center; }
+
+/* ========================================================================== 
+   6. NAVEGAÇÃO
+   ========================================================================== */
+.topnav{
+  background-color: MidnightBlue;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: nowrap;
+  line-height: 1;
+}
+
+.topnav a{
+  float: left;
+  color: #fff;
+  text-align: center;
+  padding: 12px 10px;
+  text-decoration: none;
+}
+
+.topnav a:hover{
+  background-color: #ddd;
+  color: #000;
+}
+
+.topnav .active{
+  background-color: SkyBlue;
+  color: #000;
+  font-weight: bold;
+}
+
+.navbar-redeecia{
+  background-color: MidnightBlue;
+}
+
+/* ========================================================================== 
+   7. BOTÕES
+   ========================================================================== */
+.button{
+  border: 0;
+  height: 35px;
+  background-color: blue;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 10rem;
+}
+
+.button:hover{ background-color: darkblue; }
+.button:active{ background-color: blue; }
+
+.button.salvar{
+  background-color: var(--primary-blue);
+  color: #fff;
+  border-radius: 20px;
+  padding: 8px 30px;
+  border: none;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.button.salvar:hover{
+  background-color: #000080;
+  transform: translateY(-1px);
+}
+
+.button_voltar{
+  border: 0;
+  padding: 0;
+  margin: 15px;
+  width: 120px;
+  height: 30px;
+  font-size: 14px;
+  font-weight: bold;
+  background-color: blue;
+  color: #fff;
+  cursor: pointer;
+  border-collapse: separate;
+  border-radius: 1rem;
+  transition: all linear 160ms;
+}
+
+.button_voltar:hover{
+  background-color: darkblue; /* removido conflito */
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.button_voltar:active{
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* ações específicas */
+.ok{ margin: 0 7px 0 0; vertical-align: middle; }
+.salvar{ margin: 15px; }
+.orcar{ vertical-align: middle; }
+
+.editar, .deletar,
+.duplicar, .btn_corte{
+  border: none !important;
+  background-color: transparent !important;
+}
+
+/* ========================================================================== 
+   8. TABELAS (Legacy e BlueTable / BlueTabela)
+   ========================================================================== */
+.divTable{ display: table; }
+.divTableRow{ display: table-row; }
+.divTableHeading{ display: table-header-group; }
+.divTableCell, .divTableHead{ display: table-cell; }
+.divTableFoot{ display: table-footer-group; }
+.divTableBody{ display: table-row-group; }
+
+.divTabela{ display: table; }
+.divTabelaRow{ display: table-row; }
+.divTabelaHeading{ display: table-header-group; }
+.divTabelaCell, .divTabelaHead{ display: table-cell; }
+.divTabelaFoot{ display: table-footer-group; }
+.divTabelaBody{ display: table-row-group; }
+
+.table-scroll{
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive{ border-radius: 7px; }
+
+th{
+  background: #000 !important;
+  color: #fff !important;
+}
+
+/* BlueTable (mais consistente com sua versão padronizada) */
+.blueTable{
+  width: 100%;
+  display: table;
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+
+.divTable.blueTable .divTableCell,
+.divTable.blueTable .divTableHead{
+  color: #AAA;
+  padding: 1px;
+  vertical-align: middle;
+}
+
+.divTableHead{
+  text-align: center;
+  border-bottom: 2px solid #ddd;
+  font-size: 12px;
+}
+
+/* BlueTabela (gradiente) */
+div.blueTabela{
+  border: 1px solid #1C6EA4;
+  background-color: #EEEEEE;
+  margin-left: auto;
+  margin-right: auto;
+  width: 98%;
+  text-align: center;
+  border-collapse: collapse;
+  margin-bottom: 25px;
+}
+
+.divTabelaCell{
+  font-family: 'Archivo Narrow', sans-serif;
+  vertical-align: middle;
+}
+
+.divTabela.blueTabela .divTabelaCell,
+.divTabela.blueTabela .divTabelaHead{
+  border: 1px solid #AAAAAA;
+  padding: 3px 2px;
+}
+
+.divTabela.blueTabela .divTabelaBody .divTabelaCell{
+  font-size: 20px;
+  font-weight: normal;
+}
+
+.divTabela.blueTabela .divTabelaRow:nth-child(even),
+.divTabela.blueTabela .divTableRow:nth-child(even){
+  background: #D0E4F5;
+}
+
+.divTabela.blueTabela .divTabelaHeading{
+  background: linear-gradient(to bottom, #5592bb 0%, #327cad 66%, #1C6EA4 100%);
+  border-bottom: 2px solid #444444;
+}
+
+.divTabela.blueTabela .divTabelaHeading .divTabelaHead{
+  font-weight: bold;
+  color: #FFFFFF;
+  border-left: 2px solid #D0E4F5;
+}
+
+.divTabela.blueTabela .divTabelaHeading .divTabelaHead:first-child{
+  border-left: none;
+}
+
+.blueTabela .tabelaFootStyle{
+  font-size: 18px;
+  font-weight: bold;
+  color: #FFFFFF;
+  background: linear-gradient(to bottom, #dcebf7 0%, #d4e6f6 66%, #D0E4F5 100%);
+  border-top: 2px solid #444444;
+}
+
+.blueTabela .tabelaFootStyle .links{ text-align: right; }
+.blueTabela .tabelaFootStyle .links a{
+  display: inline-block;
+  background: #1C6EA4;
+  color: #FFFFFF;
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+
+/* ========================================================================== 
+   9. PAGAMENTO (layout moderno, sem quebrar o legado)
+   ========================================================================== */
+.pagto-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pagto-left{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 360px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.pagto-controls,
+.pagto-totais{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pagto-right{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: 0 1 360px;
+  flex-wrap: wrap;
+}
+
+.pagto-controls .select_pagto_desc{ width: 90px; }
+.pagto-controls .select_pagto_cartao{ width: 90px; }
+
+.pagto-right .input_area_total_edit,
+.pagto-right .input_valor_total{
+  width: 170px;
+  max-width: 100%;
+}
+
+#valor_total{
+  margin-left: auto;
+  text-align: right;
+}
+
+/* ========================================================================== 
+   10. MEDIA QUERIES (RESPONSIVIDADE)
+   ========================================================================== */
+
+/* MOBILE PEQUENO */
+@media screen and (max-width: 685px){
+  .divTabela.blueTabela .divTabelaBody .divTabelaCell{
+    font-size: 13.2px;
+  }
+
+  input[type=text],
+  span{
+    padding: 1px;
+    font-size: 14px;
+  }
+
+  .fieldusuario, .fieldsenha{
+    min-width: 40px !important;
+  }
+
+  .fieldemail{
+    min-width: 150px;
+  }
+}
+
+/* MOBILE/TABLET */
+@media (max-width: 991.98px){
+  .input_cliente, .input_predio, .input_endereco{
+    text-transform: uppercase;
+    text-align: left;
+    width: 100%;
+    max-width: 550px;
+  }
+
+  /* legado pagto (.divTableRow.pagto) */
+  .divTableRow.pagto{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-right: 2px;
+    gap: 6px;
+  }
+
+  .divTableRow.pagto .multi{
+    margin-left: 6px !important;
+  }
+
+  .divTableRow.pagto .select_pagto_desc,
+  .divTableRow.pagto .select_pagto_cartao,
+  .divTableRow.pagto .input_area_total,
+  .divTableRow.pagto .input_valor_total{
+    margin-top: 0 !important;
+  }
+
+  /* pagto-row (novo) */
+  .pagto-row{ flex-direction: column; align-items: stretch; }
+  .pagto-left{ justify-content: space-between; }
+  .pagto-controls{ width: 100%; justify-content: space-between; }
+
+  .pagto-controls .select_pagto_desc,
+  .pagto-controls .select_pagto_cartao{
+    width: 48%;
+    min-width: 120px;
+    flex: 1;
+  }
+
+  .pagto-right{
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .pagto-right .input_area_total_edit,
+  .pagto-right .input_valor_total{
+    width: 48%;
+    min-width: 140px;
+    flex: 1;
+  }
+}
+
+/* DESKTOP */
+@media (min-width: 992px){
+  .app-container{ width: 750px; }
+
+  .divTable.blueTable{ min-width: 0; }
+
+  .input_cliente, .input_predio, .input_endereco{
+    text-transform: uppercase;
+    text-align: left;
+    width: 100%;
+    max-width: 550px;
+  }
+
+  p.small.orange.malha{ text-align: center; }
+
+  .fieldemail{ width: 100%; }
+
+  /* legado pagto (.divTableRow.pagto) */
+  .divTableRow.pagto{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .divTableRow.pagto > .divTableCell:first-child{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .multi{
+    margin-left: 8px !important;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .divTableRow.pagto .select_pagto_desc,
+  .divTableRow.pagto .select_pagto_cartao,
+  .divTableRow.pagto .input_area_total,
+  .divTableRow.pagto .input_valor_total{
+    margin-top: 0 !important;
+  }
+
+  /* Ajuste fino (somente navegadores com :has) */
+  .row.g-2:has(#malha):has(#cor):has(#gancho):has(#valor_metro){
+    --bs-gutter-x: .25rem;
+    align-items: end;
+  }
+
+  .row.g-2:has(#malha):has(#cor):has(#gancho):has(#valor_metro) > .col-lg-3{
+    flex: 0 0 auto;
+    width: auto !important;
+    max-width: none !important;
+  }
+  
+}
+
+/* Extras que você tinha no final */
+.topo_corte{ padding-left: 25px; }
+.divTableCell.center_btn{ text-align: center; width: 500px; }
+
+/* Mostra os alerts do bsAlert() */
+#bsAlertArea .alert{
+  display: block !important;
+}
+
+
+select#malha, select#cor, select#gancho {
+  width: 320px !important;
+  margin-bottom: 10px;
+}
+
+#valor_metro {
+    margin-top: 10px;
+}
+
+table.table.table-light.table-striped.table-hover.table-sm.align-middle.mb-0 {
+    margin-bottom: 50px !important;
+}
+
+table.table.table-light.table-striped.table-hover.table-sm.align-middle.mb-0 {
+    margin-bottom: 50px !important;
+}
